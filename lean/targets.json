@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225752-AE8C-ProperEulerMagicMatricesAtPowersOfThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, set $n=3^k$. Does there exist a matrix $M\\in\\mathbb Z^{n\\times n}$ and a nonzero integer $\\gamma$ such that\n\n$$\nMM^{\\mathsf T}=\\gamma I_n,\\qquad\n\\sum_{i=0}^{n-1}M_{i,i}^{2}=\\gamma,\\qquad\n\\sum_{i=0}^{n-1}M_{i,n-1-i}^{2}=\\gamma,\n$$\n\nand the entry squares $M_{i,j}^{2}$ are pairwise distinct over all $n^2$ positions?",
+          "title": "Proper Euler magic matrices at powers of three starting at nine",
+          "value": "The question asks whether the finite list of proper examples in the paper extends to every power-of-three order starting at nine. Each example must combine distinct entry squares with the Euler magic identities."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，令 $n=3^k$。是否存在矩阵 $M\\in\\mathbb Z^{n\\times n}$ 和非零整数 $\\gamma$，使得\n\n$$\nMM^{\\mathsf T}=\\gamma I_n,\\qquad\n\\sum_{i=0}^{n-1}M_{i,i}^{2}=\\gamma,\\qquad\n\\sum_{i=0}^{n-1}M_{i,n-1-i}^{2}=\\gamma,\n$$\n\n并且全部 $n^2$ 个位置的元素平方 $M_{i,j}^{2}$ 两两不同？",
+          "title": "三的幂阶真欧拉幻矩阵的存在性（从九阶起）",
+          "value": "本题询问论文列举的有限个真例能否推广到从九阶起的每一个三的幂阶。所求矩阵必须同时满足欧拉幻矩阵的等式和元素平方互异的条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sanjit Singh Mehat"
+        ],
+        "locator": "Section Nine, Problem Nine dot One, page fourteen.",
+        "path": "README.md",
+        "prior_credit": "Sanjit Singh Mehat posed the question and gave the implication from the distinct-product factor problem to this matrix-existence question. The matrix conditions use P. Müller’s definition as quoted by Mehat. The TrureTuring contributors proved the distinct-product factor statement.",
+        "revision": "9fa39f3f6a73afdc861f6913609f6b9156c95da2",
+        "sha256": "cff82df21acdb24fe3c96ded1fd8dbebf04d78ee319c76cf8a902982ae24076f"
+      },
+      "state": "preparing",
+      "target_digest": "23fe725fc37c7dbf90709e08e4cab8b209a2c234c9005788edeb4e7dbe2cf00a"
+    }
+  }
 }
