@@ -24,6 +24,30 @@
           "value": "本题询问论文列举的有限个真例能否推广到从九阶起的每一个三的幂阶。所求矩阵必须同时满足欧拉幻矩阵的等式和元素平方互异的条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Order nine is included, and exponents zero and one are outside the stated range. The diagonal sums include both endpoints under zero-based indexing.",
+        "correspondence": {
+          "conclusion": "For each covered order the same matrix and constant meet the orthogonality identity, both diagonal square-sum identities and properness.",
+          "correspondence": "The finite matrix indices implement the displayed row and column range, finite reversal identifies the opposite diagonal, and injectivity on ordered pairs expresses pairwise distinct squares.",
+          "definitions": "Definition One dot One specifies a square integer matrix, a common nonzero integer, three equalities and pairwise distinct entry squares for properness.",
+          "hypotheses": "The exponent ranges over all integers at least two. Every such integer corresponds to a natural exponent in Lean, and its power of three is positive.",
+          "reviewer": "site-review-UFOTdMkIpSJqt3_X5Ppk4vOehuy2u6VV4YXsurYjvTs",
+          "scope": "The target is the affirmative existence proposition of Problem Nine dot One for every prescribed order. Problem Nine dot Two asks about families of factors and supplies a premise for the paper’s transfer.",
+          "source_statement": "Problem Nine dot One in Section Nine asks whether a proper Euler magic matrix exists in each power-of-three order starting with nine."
+        },
+        "dependencies": "The Lean target uses only Mathlib. Mehat’s Definition One dot One supplies the mathematical conditions. The transfer from factors is a route to the affirmative answer in Section Nine.",
+        "domains": "The exponent and matrix order are natural numbers in Lean, the indices are a finite initial segment, and every matrix entry and common constant is an integer.",
+        "evidence": {
+          "audit_sha256": "22b51984c6df687c91c8571cafef8af8f1e61d023629c6033b2ee6bc721f33c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "021e281f72a5096645621b8edcf3cdf53dde4fd10fdbb32d6a356e9e3c9debf2"
+        },
+        "nonvacuity": "There are arbitrarily large admissible exponents. At each admissible order the witness includes at least eighty-one positions and satisfies genuine square-sum and distinctness conditions.",
+        "preparer": "site-publication-9fa39f3f6a73afdc861f6913609f6b9156c95da2",
+        "reviewer": "site-review-UFOTdMkIpSJqt3_X5Ppk4vOehuy2u6VV4YXsurYjvTs",
+        "source_sha256": "cff82df21acdb24fe3c96ded1fd8dbebf04d78ee319c76cf8a902982ae24076f",
+        "target_digest": "23fe725fc37c7dbf90709e08e4cab8b209a2c234c9005788edeb4e7dbe2cf00a"
+      },
       "source": {
         "authors": [
           "Sanjit Singh Mehat"
@@ -34,7 +58,7 @@
         "revision": "9fa39f3f6a73afdc861f6913609f6b9156c95da2",
         "sha256": "cff82df21acdb24fe3c96ded1fd8dbebf04d78ee319c76cf8a902982ae24076f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23fe725fc37c7dbf90709e08e4cab8b209a2c234c9005788edeb4e7dbe2cf00a"
     }
   }

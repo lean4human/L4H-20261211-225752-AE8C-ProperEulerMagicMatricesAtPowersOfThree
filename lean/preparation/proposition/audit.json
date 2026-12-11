@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible exponent is two, giving order nine. Exponents zero and one are excluded by the source bound.",
+      "clause": "orders",
+      "conclusion": "At every admissible exponent the target asks for a witness of the prescribed order.",
+      "definitions": "The dimension is three raised to that exponent, as in the printed question.",
+      "dependencies": "The exponent and matrix dimension use natural arithmetic in Mathlib.",
+      "hypotheses": "The lower bound makes the source integer exponents and the Lean natural exponents correspond exactly.",
+      "nonvacuity": "The bound has admissible exponents starting with two and extends over an unbounded set.",
+      "quantifiers": "The exponent is universally quantified before any witnesses are chosen.",
+      "scope_and_credit": "Mehat explicitly asks this universal question in Problem Nine dot One on page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero constant fails the explicit condition even for the first admissible order.",
+      "clause": "witnesses",
+      "conclusion": "The existential pair meets the nonzero condition and all the remaining conjuncts simultaneously.",
+      "definitions": "Both matrix index types have the specified order, and the matrix entries and the constant are integers.",
+      "dependencies": "Matrix and Fin represent the integer square matrix and its finite indexing.",
+      "hypotheses": "The order bound is the only restriction on the input exponent. The nonzero requirement is part of the witness conditions.",
+      "nonvacuity": "The witness conditions require actual integer data and rule out the zero matrix by the orthogonality equation.",
+      "quantifiers": "The existential witnesses are inside the universal quantifier, with a matrix and a constant for each admissible exponent.",
+      "scope_and_credit": "The witness types and the nonzero constant come from Definition One dot One, which Mehat attributes to P. Müller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation covers all rows and row pairs from the first coordinate through the last.",
+      "clause": "orthogonality",
+      "conclusion": "Equality of matrices enforces every row inner product, with the shared constant on the diagonal and zero off it.",
+      "definitions": "Matrix transpose acts on the right factor and the integer scalar acts on the identity matrix of the specified order.",
+      "dependencies": "The expression uses ordinary square matrix multiplication, transpose, identity and integer scalar multiplication from Mathlib.",
+      "hypotheses": "The shared constant is declared nonzero and the matrix is square over the integers.",
+      "nonvacuity": "A pair of distinct rows exists at each admissible order, so the orthogonality condition has actual off-diagonal instances.",
+      "quantifiers": "The matrix identity holds for the same two witnesses chosen at each admissible exponent.",
+      "scope_and_credit": "This is equation one of Mehat’s Definition One dot One, with the definition credited to P. Müller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes the upper-left and lower-right entries, including them once each.",
+      "clause": "main-diagonal",
+      "conclusion": "The main diagonal square sum agrees with the constant in the orthogonality identity.",
+      "definitions": "The entry uses the same index for the row and column. Each entry is squared before summing over the finite index set.",
+      "dependencies": "The universal finite set of indices supplies the exact range of the displayed sum.",
+      "hypotheses": "The matrix is square and the equation uses the shared nonzero integer constant.",
+      "nonvacuity": "There are at least nine terms at every admissible order, so this is a substantive diagonal condition.",
+      "quantifiers": "The sum ranges over every row index of the single witness matrix at the chosen exponent.",
+      "scope_and_credit": "This matches equation two of Mehat’s Definition One dot One, with the definition credited to P. Müller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two endpoint terms are the upper-right and lower-left entries. The odd order gives a shared central entry in the two sums.",
+      "clause": "reverse-diagonal",
+      "conclusion": "The opposite diagonal square sum is equal to the same integer constant used in the other two identities.",
+      "definitions": "Fin reversal sends the initial index to the last and reverses the entire column order while the row order stays increasing.",
+      "dependencies": "Finite index reversal and the universal finite sum implement the paper’s anti-diagonal index and range.",
+      "hypotheses": "The dimension is positive and the reversed column index lies in the same finite index type.",
+      "nonvacuity": "The opposite and main diagonals use different positions away from the center, so both displayed sums are accounted for.",
+      "quantifiers": "The sum ranges over all row indices of the same witness matrix and imposes a separate equality.",
+      "scope_and_credit": "This matches equation three of Mehat’s Definition One dot One, with the definition credited to P. Müller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison covers positions in the same row, positions in the same column and positions sharing neither index.",
+      "clause": "properness",
+      "conclusion": "Equality of two squared entries forces equality of both indices, which is equivalent to pairwise distinct squares across different positions.",
+      "definitions": "Each argument is an ordered row and column pair, and the comparison uses the integer square of the corresponding entry.",
+      "dependencies": "Function injectivity on the product type expresses distinctness across every indexed matrix position.",
+      "hypotheses": "The positions come from the same witness matrix used in all three equations.",
+      "nonvacuity": "Each witness has at least eighty-one positions, including pairs whose entries would collide if they differed only by sign.",
+      "quantifiers": "Injectivity compares arbitrary pairs of positions from the full product of the row and column index types.",
+      "scope_and_credit": "Properness is the last sentence of Mehat’s Definition One dot One and is required by his Problem Nine dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is the first index and the order minus one is the last. Both are in range at every admissible order.",
+      "clause": "indexing",
+      "conclusion": "Every allowed row and column index appears in the witness and can be used in the properness condition.",
+      "definitions": "Each finite index has a natural value beginning at zero and strictly smaller than the dimension.",
+      "dependencies": "The ordinary finite index types represent the zero-based indexing convention directly.",
+      "hypotheses": "The same order determines the row and column bounds, as required for the two diagonal definitions.",
+      "nonvacuity": "The lower bound on the exponent ensures the two index types are nonempty.",
+      "quantifiers": "Each index of a position ranges independently over all indices less than the given order.",
+      "scope_and_credit": "The zero-based convention is explicit in Mehat’s two diagonal sums in Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choices at the first two orders have different matrix types and may use different constants.",
+      "clause": "witness-dependence",
+      "conclusion": "A pair supplying all four matrix conditions can be chosen independently at each requested order.",
+      "definitions": "The matrix type depends on the dimension determined by the exponent, and the constant is an integer witness.",
+      "dependencies": "The nested quantifiers in the Lean proposition encode the permitted dependence without a global constant.",
+      "hypotheses": "The source bound on the exponent constrains which orders require these choices.",
+      "nonvacuity": "At each allowed exponent the existential must be satisfied, including at the first order.",
+      "quantifiers": "Each admissible exponent has its own existential choice of both the matrix and the constant.",
+      "scope_and_credit": "The witness dependence follows from the every-order wording of Mehat’s Problem Nine dot One.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "021e281f72a5096645621b8edcf3cdf53dde4fd10fdbb32d6a356e9e3c9debf2",
+  "repository": "lean4human/L4H-20261211-225752-AE8C-ProperEulerMagicMatricesAtPowersOfThree",
+  "reviewer_operation": "site-review-UFOTdMkIpSJqt3_X5Ppk4vOehuy2u6VV4YXsurYjvTs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The separate question in Section Nine fixes every power-of-three order from nine onward. Definition One dot One fixes an integer matrix, a shared nonzero constant, the product with the transpose, both diagonal square sums, and pairwise distinct squares across all positions. The frozen statement and proposition contain each condition with the original quantifier order. The source gives the transfer from the separate factor question in the affirmative direction, which is a proof route for this target.",
+  "source_digest": "cff82df21acdb24fe3c96ded1fd8dbebf04d78ee319c76cf8a902982ae24076f",
+  "target_id": "proposition"
+}
